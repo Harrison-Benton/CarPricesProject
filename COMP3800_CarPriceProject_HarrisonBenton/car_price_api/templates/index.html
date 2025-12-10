@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+    <div class="card">
+        <h1>Car Price Predictor</h1>
+
+        <form method="POST" action="/predict">
+
+            <label>Year</label>
+            <input type="number" name="year" required>
+
+            <label>Kilometers Driven</label>
+            <input type="number" name="km_driven" required>
+
+            <label>Mileage</label>
+            <input type="number" step="0.1" name="mileage" required>
+
+            <label>Engine (CC)</label>
+            <input type="number" name="engine" required>
+
+            <label>Max Power (bhp)</label>
+            <input type="number" step="0.1" name="max_power" required>
+
+            <label>Seats</label>
+            <input type="number" name="seats" required>
+
+            <label>Fuel</label>
+            <select name="fuel">
+                <option>Petrol</option>
+                <option>Diesel</option>
+                <option>CNG</option>
+                <option>LPG</option>
+            </select>
+
+            <label>Seller Type</label>
+            <select name="seller_type">
+                <option>Individual</option>
+                <option>Dealer</option>
+                <option>Trustmark Dealer</option>
+            </select>
+
+            <label>Transmission</label>
+            <select name="transmission">
+                <option>Manual</option>
+                <option>Automatic</option>
+            </select>
+
+            <label>Owner</label>
+            <select name="owner">
+                <option>First Owner</option>
+                <option>Second Owner</option>
+                <option>Third Owner</option>
+                <option>Fourth & Above Owner</option>
+                <option>Test Drive Car</option>
+            </select>
+            
+            <label>Brand</label>
+            <select name="brand">
+                <option>Maruti</option>
+                <option>Hyundai</option>
+                <option>Honda</option>
+                <option>Toyota</option>
+                <option>Mahindra</option>
+                <option>Tata</option>
+                <option>Ford</option>
+                <option>Audi</option>
+                <option>BMW</option>
+            </select>
+
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if predicted_text %}
+        <div class="result">
+            {{ predicted_text | safe }}
+        </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
